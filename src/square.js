@@ -6,9 +6,9 @@ import * as T from '../vendor/three.js';
 import { Mason, buildHouses, buildPillar, buildTemple } from './mason.js';
 
 export const TIMES = {
-  morning: { top: '#3f7fc4', low: '#f7dcbc', sun: '#ffe9c9', power: 3.1, from: [-34, 30, 26], sky: '#bcd4ff', earth: '#8a5a42', fill: 1.5, glow: 0.35, lamps: 0.5, stars: 0, peaks: ['#8fa6c4', '#ffffff'] },
-  dusk: { top: '#1f2a63', low: '#f3976b', sun: '#ff9f62', power: 2.9, from: [-40, 15, 16], sky: '#8b90dc', earth: '#7a4030', fill: 1.9, glow: 1, lamps: 1, stars: 0.35, peaks: ['#5a5788', '#ffb593'] },
-  night: { top: '#050a20', low: '#23346b', sun: '#9fbcff', power: 1.5, from: [26, 32, 20], sky: '#5c74c4', earth: '#2c2030', fill: 1.5, glow: 1.15, lamps: 1.25, stars: 1, peaks: ['#1c2850', '#93a9dc'] },
+  morning: { top: '#3f7fc4', low: '#f7dcbc', sun: '#ffe9c9', power: 3.1, from: [-34, 30, 26], sky: '#bcd4ff', earth: '#8a5a42', fill: 1.5, glow: 0.35, lamps: 0.5, stars: 0, photo: [1.5, 1.35, 1.2], gleam: [1.1, 1.05, 1] },
+  dusk: { top: '#1f2a63', low: '#f3976b', sun: '#ff9f62', power: 2.9, from: [-40, 15, 16], sky: '#8b90dc', earth: '#7a4030', fill: 1.9, glow: 1, lamps: 1, stars: 0.35, photo: [2.2, 1.05, 0.95], gleam: [2.2, 0.75, 0.35] },
+  night: { top: '#050a20', low: '#23346b', sun: '#9fbcff', power: 1.5, from: [26, 32, 20], sky: '#5c74c4', earth: '#2c2030', fill: 1.5, glow: 1.15, lamps: 1.25, stars: 1, photo: [0.55, 0.6, 0.8], gleam: [0.1, 0.3, 0.75] },
 };
 
 const FLAGS = ['#2f6fd6', '#f5f3ec', '#d8322f', '#2f9a55', '#f3c02c'];
@@ -96,6 +96,7 @@ export class Square {
     this.scene.add(this.hemisphere, this.sun, this.sun.target);
 
     this.#sky();
+    this.#himalaya();
     this.city = new T.Group();
     this.scene.add(this.city);
     this.marker = new T.Mesh(new T.RingGeometry(0.965, 1, 4, 1), new T.MeshBasicMaterial({ color: '#ffd36b', transparent: true, opacity: 0.95, side: T.DoubleSide }));
@@ -130,40 +131,57 @@ export class Square {
     this.stars = new T.Points(geometry, new T.PointsMaterial({ color: '#dfe7ff', size: 1.7, sizeAttenuation: false, transparent: true, fog: false, depthWrite: false }));
     this.scene.add(this.stars);
 
-    // The Himalaya, as a ribbon of peaks far behind the town.
-    const N = 420, peak = [], shade = [], index = [], heights = [];
-    for (let i = 0; i <= N; i++) {
-      const a = (i / N) * Math.PI * 2;
-      const ridge = f => 1 - Math.abs(Math.sin(a * f + Math.sin(a * f * 0.37) * 1.7));
-      heights.push(24 + 42 * ridge(3) * ridge(5.0) + 20 * ridge(11) + 9 * ridge(29) + 5 * ridge(61));
-    }
-    heights[N] = heights[0];
-    for (let i = 0; i <= N; i++) {
-      const a = (i / N) * Math.PI * 2;
-      for (const v of [0, 0.5, 1]) {
-        const wobble = v === 0.5 ? 0.42 + 0.17 * Math.sin(i * 1.7) + 0.1 * Math.sin(i * 0.61) : v;
-        peak.push(Math.cos(a) * 400, heights[i] * wobble - 6, Math.sin(a) * 400);
-        const slope = (heights[Math.min(N, i + 1)] - heights[Math.max(0, i - 1)]) * 0.045;
-        shade.push(v, Math.max(0.55, Math.min(1.1, 0.88 + slope)), 0);
-      }
-      if (i < N) for (const j of [0, 1]) {
-        const k = i * 3 + j;
-        index.push(k, k + 1, k + 3, k + 1, k + 4, k + 3);
-      }
-    }
-    const range = new T.BufferGeometry();
-    range.setAttribute('position', new T.BufferAttribute(new Float32Array(peak), 3));
-    range.setAttribute('shade', new T.BufferAttribute(new Float32Array(shade), 3));
-    range.setIndex(index);
-    this.peakColours = { rock: { value: new T.Color() }, snow: { value: new T.Color() }, haze: this.skyColours.low };
-    this.scene.add(new T.Mesh(range, new T.ShaderMaterial({
-      side: T.DoubleSide, uniforms: this.peakColours,
-      vertexShader: 'attribute vec3 shade; varying vec3 s; varying float y; void main(){ s=shade; y=position.y; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `uniform vec3 rock, snow, haze; varying vec3 s; varying float y;
-        void main(){ vec3 c=mix(rock,snow*s.y,smoothstep(.42,.62,s.x)*smoothstep(16.,34.,y)); gl_FragColor=vec4(mix(haze,c,smoothstep(2.,24.,y)*.94),1.);
-        #include <colorspace_fragment>
+  }
+
+  /**
+   * The Himalaya: a real photograph of the Dhaulagiri range, given real depth.
+   * It is wrapped around a finely divided wall, and every point of that wall is pulled
+   * towards the town by a relief map, so near ridges slide past far ones as you move.
+   */
+  #himalaya() {
+    const loader = new T.TextureLoader();
+    const load = file => {
+      const texture = loader.load(new URL(`../photo/${file}`, import.meta.url).href);
+      texture.wrapS = T.MirroredRepeatWrapping; // Every other quarter of the circle is a mirror image.
+      texture.anisotropy = 8;
+      return texture;
+    };
+    const photo = load('himalaya.jpg');
+    photo.colorSpace = T.SRGBColorSpace;
+    this.peaks = {
+      photo: { value: photo }, relief: { value: load('relief.webp') },
+      tint: { value: new T.Color() }, gleam: { value: new T.Color() }, haze: this.skyColours.low,
+    };
+    const wall = new T.Mesh(new T.PlaneGeometry(1, 1, 1600, 96), new T.ShaderMaterial({
+      side: T.DoubleSide, transparent: true, uniforms: this.peaks,
+      vertexShader: `
+        uniform sampler2D relief; varying vec2 at;
+        const float FAR = 340., DEEP = 150., TALL = 80.5, EYE = 8.;
+        void main(){
+          at = vec2(uv.x * 4., uv.y);
+          float r = FAR - texture2D(relief, at).r * DEEP;
+          float a = (at.x - .56 - 1.) * 1.5707963;         // Dhaulagiri stands behind the pillar.
+          float h = uv.y * TALL - 9.;
+          // Nearer slopes shrink in step, so that everything keeps its place in the picture.
+          vec3 p = vec3(cos(a) * r, EYE + (h - EYE) * r / FAR, sin(a) * r);
+          gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
         }`,
-    })));
+      fragmentShader: `
+        uniform sampler2D photo, relief; uniform vec3 tint, gleam, haze; varying vec2 at;
+        void main(){
+          vec4 map = texture2D(relief, at);
+          float mask = smoothstep(.3, .7, map.g);
+          if (mask < .02) discard;
+          vec3 c = texture2D(photo, at).rgb;
+          float sunlit = smoothstep(.04, .5, c.r);
+          c = pow(c, vec3(.86)) * tint + gleam * sunlit * c.r;
+          float mist = 1. - smoothstep(.04, .42, at.y);
+          gl_FragColor = vec4(mix(c, haze, .1 + .82 * mist), mask);
+          #include <colorspace_fragment>
+        }`,
+    }));
+    wall.frustumCulled = false;
+    this.scene.add(wall);
   }
 
   setTime(name) {
@@ -171,8 +189,8 @@ export class Square {
     this.time = name;
     this.skyColours.top.value.set(t.top);
     this.skyColours.low.value.set(t.low);
-    this.peakColours.rock.value.set(t.peaks[0]);
-    this.peakColours.snow.value.set(t.peaks[1]);
+    this.peaks.tint.value.setRGB(...t.photo);
+    this.peaks.gleam.value.setRGB(...t.gleam);
     this.scene.fog.color.set(t.low);
     this.hemisphere.color.set(t.sky);
     this.hemisphere.groundColor.set(t.earth);
@@ -367,9 +385,9 @@ export class Square {
     this.marker.visible = false;
     this.selected = null;
     const r = this.radius;
-    const end = new T.Vector3(r * 0.42, 6 + r * 0.3, r * 1.42), look = new T.Vector3(0, 3.6, 0);
+    const end = new T.Vector3(r * 0.2, 6 + r * 0.17, r + 7), look = new T.Vector3(0, 5.6 + r * 0.03, 0);
     if (arriving && !this.still) {
-      this.camera.position.set(-r * 0.9, 10 + r * 0.95, r * 1.75);
+      this.camera.position.set(-r * 1.1, 9 + r * 0.6, r * 1.7);
       this.controls.target.set(0, 5, 0);
     }
     this.#flyTo(end, look, arriving ? 4.2 : 1.6);
@@ -397,8 +415,8 @@ export class Square {
       if (cost < least) [best, least] = [angle, cost];
     }
     this.#flyTo(
-      new T.Vector3(t.x + Math.sin(best) * away, t.height * 0.95 + 2, t.z + Math.cos(best) * away),
-      new T.Vector3(t.x, t.height * 0.42, t.z), 1.5);
+      new T.Vector3(t.x + Math.sin(best) * away, t.height * 0.72 + 2, t.z + Math.cos(best) * away),
+      new T.Vector3(t.x, t.height * 0.5, t.z), 1.5);
     this.scare = 1;
   }
 

@@ -131,7 +131,9 @@ $('postcard').addEventListener('click', () => {
   c.font = '30px Hind, sans-serif';
   c.fillText(`${number(town.total)} projects, ${number(town.stars)} stars`, 58, H - 40);
   c.textAlign = 'right';
-  c.fillText(location.host + location.pathname.replace(/\/$/, ''), W - 56, H - 40);
+  c.fillText(location.host + location.pathname.replace(/\/$/, ''), W - 56, H - 66);
+  c.font = '20px Hind, sans-serif';
+  c.fillText('Mountain photo: Stefan, CC BY 2.0, adapted', W - 56, H - 34);
   card.toBlob(blob => {
     const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${owner.login}-durbar-square.png` });
     link.click();
