@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Developed by Anuz Yadav, https://www.instagram.com/anuzz_yadu/ -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git Durbar: every GitHub profile as a Nepali temple square</title>
+<meta name="description" content="Type a GitHub username and walk through their projects as a 3D Durbar Square, where every repository is a pagoda temple.">
+<meta name="author" content="Anuz Yadav">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data: blob: https://avatars.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#1f2a63">
+<meta property="og:title" content="Git Durbar">
+<meta property="og:description" content="Your GitHub projects as a 3D Nepali temple square.">
+<meta property="og:image" content="https://anuzyadav.github.io/git-durbar/docs/dusk.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2a63'/%3E%3Cpath d='M16 3l1 4 6 5h-4v3l8 6h-5v6H10v-6H5l8-6v-3H9l6-5z' fill='%23ffc35a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+
+<header>
+  <a class="brand" href="./">Git Durbar</a>
+  <form id="search">
+    <label for="user">GitHub username</label>
+    <input id="user" placeholder="torvalds" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="go">
+    <button>Build square</button>
+  </form>
+</header>
+
+<main>
+  <div id="title">
+    <h1 id="owner">Git Durbar</h1>
+    <p id="status" role="status">Every project becomes a temple.</p>
+  </div>
+
+  <section id="card" aria-labelledby="name" hidden>
+    <button id="close" aria-label="Close and return to the square">&times;</button>
+    <h2 id="name"></h2>
+    <p id="about"></p>
+    <dl id="facts"></dl>
+    <a id="link" class="main" rel="noopener" target="_blank">Open on GitHub</a>
+  </section>
+</main>
+
+<footer>
+  <div class="times" role="group" aria-label="Time of day">
+    <button data-time="morning" aria-pressed="false">Morning</button>
+    <button data-time="dusk" aria-pressed="true">Dusk</button>
+    <button data-time="night" aria-pressed="false">Night</button>
+  </div>
+  <button id="postcard">Save postcard</button>
+  <button id="share">Copy link</button>
+  <details>
+    <summary>All temples</summary>
+    <ul id="temples"></ul>
+  </details>
+  <details>
+    <summary>How to read it</summary>
+    <ul class="legend">
+      <li>More code, more roofs.</li>
+      <li>More stars, more steps. Past 1,000 stars the roof turns to gold.</li>
+      <li>Butter lamps mean recent work. Dark windows mean none for two years.</li>
+      <li>The cloth over the door shows the main language.</li>
+    </ul>
+  </details>
+  <p>Developed by <a href="https://www.instagram.com/anuzz_yadu/" rel="noopener" target="_blank">Anuz Yadav</a></p>
+</footer>
+<noscript>Git Durbar needs JavaScript to build the square.</noscript>
+</body>
+</html>

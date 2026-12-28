@@ -1,0 +1,12 @@
+{
+  "name": "git-durbar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Anuz Yadav (https://www.instagram.com/anuzz_yadu/)",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test"
+  }
+}

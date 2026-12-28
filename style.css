@@ -1,0 +1,68 @@
+/* Developed by Anuz Yadav, https://www.instagram.com/anuzz_yadu/ */
+@font-face{font-family:"Rozha One";src:url(fonts/rozha-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hind;font-weight:400;src:url(fonts/hind-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hind;font-weight:600;src:url(fonts/hind-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{--ink:#2b1420;--cream:#fff6e6;--gold:#ffc65c;--brick:#9c3f2a;--pad:clamp(14px,2.4vw,32px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#1f2a63;color:var(--cream);font:400 17px/1.45 Hind,"Noto Sans",sans-serif;display:flex;flex-direction:column;justify-content:space-between}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline:none}
+canvas:active{cursor:grabbing}
+/* Keeps the title readable against a bright morning sky. */
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 760px 380px at 0 0,rgb(35 14 40/.62),transparent),linear-gradient(transparent 82%,rgb(35 14 40/.55))}
+header,main,footer{position:relative;z-index:1;pointer-events:none;padding-inline:var(--pad)}
+header>*,footer>*,#card{pointer-events:auto}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:var(--pad)}
+.brand{font:400 1.7rem/1 "Rozha One",serif;color:var(--cream);text-decoration:none;padding:10px 0;text-shadow:0 1px 12px rgb(20 10 40/.6)}
+#search{display:flex;gap:8px;align-items:center}
+#search label{font-weight:600;text-shadow:0 1px 8px rgb(20 10 40/.8)}
+input,button,.main,summary{font:600 1rem/1 Hind,sans-serif;height:44px;border-radius:4px}
+input{width:190px;padding:0 12px;border:0;background:var(--cream);color:var(--ink);font-weight:400}
+input::placeholder{color:#7d6670;opacity:1}
+button,.main,summary{display:inline-flex;align-items:center;padding:0 16px;border:0;cursor:pointer;background:rgb(43 20 32/.82);color:var(--cream);text-decoration:none;list-style:none}
+summary::-webkit-details-marker{display:none}
+button:hover,summary:hover{background:rgb(79 36 52/.95)}
+#search button,.main{background:var(--gold);color:var(--ink)}
+#search button:hover,.main:hover{background:#ffdb93}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{flex:1;min-height:0;padding-top:clamp(4px,2vh,22px)}
+#title{max-width:min(620px,70vw)}
+h1{font:400 clamp(2.2rem,6vw,4.6rem)/1 "Rozha One",serif;margin:0;overflow-wrap:anywhere;text-shadow:0 2px 26px rgb(20 10 40/.55)}
+#status{margin:.5rem 0 0;font-size:1.12rem;text-shadow:0 1px 10px rgb(20 10 40/.9)}
+#status.bad{display:inline-block;background:var(--cream);color:#8d1d10;font-weight:600;padding:8px 14px;border-radius:4px;text-shadow:none}
+.busy #status::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.5em;border:2px solid;border-right-color:transparent;border-radius:50%;animation:turn .8s linear infinite;vertical-align:-.08em}
+@keyframes turn{to{transform:rotate(1turn)}}
+#card{position:absolute;right:var(--pad);top:clamp(4px,2vh,22px);width:min(340px,calc(100% - 2*var(--pad)));max-height:100%;overflow:auto;background:var(--cream);color:var(--ink);padding:22px;border-top:6px solid var(--brick);border-radius:0 0 4px 4px;box-shadow:0 18px 50px rgb(20 6 24/.45)}
+#card h2{font:400 1.7rem/1.1 "Rozha One",serif;margin:0 40px .4rem 0;overflow-wrap:anywhere}
+#card p{margin:0 0 1rem}
+#close{position:absolute;top:10px;right:10px;width:40px;height:40px;padding:0;justify-content:center;font-size:1.6rem;background:none;color:var(--ink)}
+#close:hover{background:#f1dfc3}
+#card :focus-visible{outline-color:var(--brick)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0 0 1.2rem}
+dt{color:#75505c}dd{margin:0;font-weight:600}
+footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:var(--pad)}
+footer p{margin:0 0 0 auto;padding:10px 0;text-shadow:0 1px 8px rgb(20 10 40/.9)}
+footer p a{color:var(--gold);font-weight:600;text-underline-offset:3px}
+.times{display:flex}
+.times button{border-radius:0}
+.times button:first-child{border-radius:4px 0 0 4px}.times button:last-child{border-radius:0 4px 4px 0}
+.times [aria-pressed=true]{background:var(--cream);color:var(--ink)}
+details{position:relative}
+details ul{position:absolute;bottom:52px;left:0;margin:0;padding:10px;width:300px;max-height:46vh;overflow:auto;list-style:none;background:var(--cream);color:var(--ink);border-radius:4px;box-shadow:0 18px 50px rgb(20 6 24/.45)}
+details li button{width:100%;height:auto;min-height:38px;padding:7px 10px;gap:10px;background:none;color:var(--ink);text-align:left;font-weight:400;line-height:1.2;overflow-wrap:anywhere}
+details li button:hover{background:#f1dfc3}
+details li button[aria-current]{background:#f6d79a;font-weight:600}
+details i{flex:none;width:12px;height:16px}
+.legend li{padding:6px 8px}
+noscript{position:relative;z-index:2;padding:var(--pad)}
+@media(max-width:760px){
+  header{flex-direction:column;gap:4px}
+  #search{width:100%}#search label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  input{flex:1;width:0}
+  #card{top:auto;bottom:10px;max-height:62%}
+  footer button,summary{padding:0 12px;font-size:.95rem}
+  footer p{margin:0;width:100%}
+  #title{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.busy #status::after{animation-duration:3s}}
