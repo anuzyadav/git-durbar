@@ -1,0 +1,8 @@
+himalaya.jpg and relief.webp are adapted from:
+
+  "Poon Hill Panorama" by Stefan (https://www.flickr.com/people/27647890@N03)
+  Source:  https://commons.wikimedia.org/wiki/File:Poon_Hill_Panorama.jpg
+  License: Creative Commons Attribution 2.0 (https://creativecommons.org/licenses/by/2.0/)
+
+Changes: resized, sky removed, and a relief map estimated from the picture.
+These two files stay under CC BY 2.0. The MIT License covers the code only.
