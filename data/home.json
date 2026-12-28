@@ -1,0 +1,176 @@
+{
+ "user": {
+  "login": "anuzyadav",
+  "name": "Anuz Yadav",
+  "avatar": "https://avatars.githubusercontent.com/u/158555259?v=4",
+  "url": "https://github.com/anuzyadav",
+  "followers": 1
+ },
+ "repos": [
+  {
+   "name": "3d-Card-With-Hover",
+   "html_url": "https://github.com/anuzyadav/3d-Card-With-Hover",
+   "description": null,
+   "language": "CSS",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 11,
+   "pushed_at": "2024-04-01T09:24:54Z",
+   "fork": false
+  },
+  {
+   "name": "Parallax-Scrolling-Website",
+   "html_url": "https://github.com/anuzyadav/Parallax-Scrolling-Website",
+   "description": null,
+   "language": "HTML",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 7,
+   "pushed_at": "2024-04-02T01:42:25Z",
+   "fork": false
+  },
+  {
+   "name": "Hacker-Login-Form",
+   "html_url": "https://github.com/anuzyadav/Hacker-Login-Form",
+   "description": null,
+   "language": "HTML",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 5,
+   "pushed_at": "2024-04-02T03:23:49Z",
+   "fork": false
+  },
+  {
+   "name": "Glowing-Login-Form",
+   "html_url": "https://github.com/anuzyadav/Glowing-Login-Form",
+   "description": null,
+   "language": "CSS",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 4,
+   "pushed_at": "2024-04-02T03:09:31Z",
+   "fork": false
+  },
+  {
+   "name": "Password-strength-checker",
+   "html_url": "https://github.com/anuzyadav/Password-strength-checker",
+   "description": null,
+   "language": "CSS",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 5,
+   "pushed_at": "2024-04-02T02:01:02Z",
+   "fork": false
+  },
+  {
+   "name": "Memory-Card-Game",
+   "html_url": "https://github.com/anuzyadav/Memory-Card-Game",
+   "description": null,
+   "language": "HTML",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 40,
+   "pushed_at": "2024-04-02T04:06:46Z",
+   "fork": false
+  },
+  {
+   "name": "anuzyadav.github.io",
+   "html_url": "https://github.com/anuzyadav/anuzyadav.github.io",
+   "description": null,
+   "language": null,
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 0,
+   "pushed_at": "2026-11-18T04:21:03Z",
+   "fork": false
+  },
+  {
+   "name": "cipher-himal",
+   "html_url": "https://github.com/anuzyadav/cipher-himal",
+   "description": "A 3D Himalaya drawn in ciphertext. Hide a message, share the link, and the sun rises when it opens.",
+   "language": "JavaScript",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 3244,
+   "pushed_at": "2026-12-28T09:56:55Z",
+   "fork": false
+  },
+  {
+   "name": "php-mini-apps",
+   "html_url": "https://github.com/anuzyadav/php-mini-apps",
+   "description": "Five small apps in plain PHP 8.3: QR code encoder, TOTP two-factor codes, maze solver, Game of Life and generative SVG. Tested, no dependencies.",
+   "language": "PHP",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 0,
+   "pushed_at": "2026-12-28T10:00:42Z",
+   "fork": false
+  },
+  {
+   "name": "Starbucks-Landing-Page",
+   "html_url": "https://github.com/anuzyadav/Starbucks-Landing-Page",
+   "description": null,
+   "language": "CSS",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 1787,
+   "pushed_at": "2024-04-02T05:25:13Z",
+   "fork": false
+  },
+  {
+   "name": "site-guard",
+   "html_url": "https://github.com/anuzyadav/site-guard",
+   "description": "Checks how well a website is protected and shows how to fix each gap. Python and Django, with a JSON API and SSRF-safe fetching.",
+   "language": "Python",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 0,
+   "pushed_at": "2026-12-28T10:13:56Z",
+   "fork": false
+  },
+  {
+   "name": "MatterPort",
+   "html_url": "https://github.com/anuzyadav/MatterPort",
+   "description": null,
+   "language": null,
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 0,
+   "pushed_at": "2024-06-06T05:27:31Z",
+   "fork": false
+  },
+  {
+   "name": "Stopwatch-Pro",
+   "html_url": "https://github.com/anuzyadav/Stopwatch-Pro",
+   "description": null,
+   "language": "JavaScript",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 6,
+   "pushed_at": "2024-04-01T09:40:34Z",
+   "fork": false
+  },
+  {
+   "name": "Calculator",
+   "html_url": "https://github.com/anuzyadav/Calculator",
+   "description": null,
+   "language": "HTML",
+   "stargazers_count": 0,
+   "forks_count": 0,
+   "size": 18,
+   "pushed_at": "2024-04-02T04:27:00Z",
+   "fork": false
+  },
+  {
+   "name": "anuzyadav",
+   "html_url": "https://github.com/anuzyadav/anuzyadav",
+   "description": "Config files for my GitHub profile.",
+   "language": null,
+   "stargazers_count": 0,
+   "forks_count": 1,
+   "size": 5416,
+   "pushed_at": "2026-12-28T10:17:34Z",
+   "fork": false
+  }
+ ]
+}
